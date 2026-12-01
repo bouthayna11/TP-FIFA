@@ -1,6 +1,4 @@
-## Authentification
-![login](screenshots/image18.png)
-![register](image19.png)
+
 ## Home page
 ![homepage](screenshots/image.png)
 ![about](screenshots/image1.png)
