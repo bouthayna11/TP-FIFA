@@ -34,22 +34,53 @@ function PlayersListPage() {
     });
 
   return (
-    <div className="container">
+    <div className="players-page">
 
-      <h2>Liste des joueurs ({players.length})</h2>
 
-      <Link to="/addplayer" className="btn btn-primary">
-        Ajouter un joueur
-      </Link>
+      <div className="players-hero">
 
-      <div className="filters">
+        <div>
+          <span className="fifa-label">EA SPORTS FC</span>
+          <h1>PLAYER <span>DATABASE</span></h1>
+          <p>
+            Découvrez et gérez tous les joueurs de vos clubs.
+          </p>
+        </div>
 
-        <input
-          type="text"
-          placeholder="Rechercher..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <div className="players-hero-number">
+          <strong>{players.length}</strong>
+          <span>JOUEURS</span>
+        </div>
+
+      </div>
+
+
+      <div className="players-heading">
+
+        <div>
+          <span className="fifa-label">VOTRE ÉQUIPE</span>
+          <h2>Liste des joueurs</h2>
+        </div>
+
+        <Link to="/addplayer" className="fifa-add-btn">
+          + Ajouter un joueur
+        </Link>
+
+      </div>
+
+
+
+      <div className="players-filters">
+
+        <div className="players-search">
+          <span>⌕</span>
+          <input
+            type="text"
+            placeholder="Rechercher un joueur..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
 
         <select
           value={clubId}
@@ -75,41 +106,80 @@ function PlayersListPage() {
 
       </div>
 
-      <div className="cards-container">
+
+
+      <div className="players-results">
+        <span>RÉSULTATS</span>
+        <strong>{filteredPlayers.length} joueurs</strong>
+      </div>
+
+
+
+      <div className="fifa-players-grid">
 
         {filteredPlayers.map(player => (
 
-          <div className="card" key={player.id}>
+          <div className="fifa-player-card" key={player.id}>
 
-            {player.photo && (
-              <img
-                src={player.photo}
-                alt={player.name}
-                width="80"
-              />
-            )}
+            <div className="fifa-player-top">
 
-            <h3>{player.name}</h3>
+              <span className="fifa-player-position">
+                {player.position}
+              </span>
 
-            <p>Numéro : {player.number}</p>
+              <span className="fifa-player-number">
+                #{player.number}
+              </span>
 
-            <p>Âge : {player.age}</p>
+            </div>
 
-            <div className="actions">
+            <div className="fifa-player-photo">
 
-              <Link
-                to={`/players/${player.id}`}
-                className="btn btn-primary"
-              >
-                Détail
-              </Link>
+              {player.photo ? (
+                <img
+                  src={player.photo}
+                  alt={player.name}
+                />
+              ) : (
+                <div className="fifa-player-placeholder">
+                  👤
+                </div>
+              )}
 
-              <Link
-                to={`/players/${player.id}/edit`}
-                className="btn btn-warning"
-              >
-                Modifier
-              </Link>
+            </div>
+
+            <div className="fifa-player-info">
+
+              <h3>{player.name}</h3>
+
+              <div className="fifa-player-details">
+                <span>{player.country || "Pays inconnu"}</span>
+                <span>{player.age} ans</span>
+              </div>
+
+              <div className="fifa-player-divider"></div>
+
+              <div className="fifa-player-club">
+                {clubs.find(club => club.id == player.clubId)?.name || "Sans club"}
+              </div>
+
+              <div className="fifa-player-actions">
+
+                <Link
+                  to={`/players/${player.id}`}
+                  className="fifa-detail-btn"
+                >
+                  Détail
+                </Link>
+
+                <Link
+                  to={`/players/${player.id}/edit`}
+                  className="fifa-edit-btn"
+                >
+                  Modifier
+                </Link>
+
+              </div>
 
             </div>
 
@@ -119,8 +189,13 @@ function PlayersListPage() {
 
       </div>
 
+
       {filteredPlayers.length === 0 && (
-        <p>Aucun joueur trouvé.</p>
+        <div className="players-empty">
+          <span>⚽</span>
+          <h3>Aucun joueur trouvé</h3>
+          <p>Essayez de modifier votre recherche ou vos filtres.</p>
+        </div>
       )}
 
     </div>

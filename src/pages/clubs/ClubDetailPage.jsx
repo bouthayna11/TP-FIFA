@@ -1,8 +1,8 @@
+
 import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 
 function ClubDetailPage() {
-
   const { id } = useParams();
 
   const club = useSelector(state =>
@@ -15,9 +15,9 @@ function ClubDetailPage() {
 
   if (!club) {
     return (
-      <div className="container">
-        <p>Club introuvable.</p>
-        <Link to="/clubs" className="btn btn-secondary">
+      <div className="fifa-empty-page">
+        <h2>Club introuvable</h2>
+        <Link to="/clubs" className="fifa-cancel-btn">
           Retour aux clubs
         </Link>
       </div>
@@ -41,89 +41,112 @@ function ClubDetailPage() {
   ).length;
 
   return (
-    <div className="container">
-
-      <Link to="/clubs" className="btn btn-secondary">
-        Retour aux clubs
+    <div className="club-detail-page">
+      <Link to="/clubs" className="club-back-link">
+        ← Retour aux clubs
       </Link>
 
-      <div className="card">
-
-        {club.logo && (
-          <img src={club.logo} alt={club.name} width="100" />
-        )}
-
-        <h2>{club.name} ({club.abbreviation})</h2>
-
-        <p>
-          <strong>Championnat :</strong> {league ? league.name : "Non défini"}
-        </p>
-
-        <p><strong>Pays :</strong> {club.country}</p>
-
-        <p><strong>Ville :</strong> {club.city}</p>
-
-        <h3>Statistiques</h3>
-
-        <div className="dashboard">
-
-          <div className="stat">
-            <h3>{squad.length}</h3>
-            <p>Joueurs</p>
-          </div>
-
-          <div className="stat">
-            <h3>{played.length}</h3>
-            <p>Matchs joués</p>
-          </div>
-
-          <div className="stat">
-            <h3>{wins}</h3>
-            <p>Matchs gagnés</p>
-          </div>
-
+      <div className="club-detail-hero">
+        <div className="club-detail-logo">
+          {club.logo ? (
+            <img src={club.logo} alt={club.name} />
+          ) : (
+            <span>🏟️</span>
+          )}
         </div>
 
+        <div className="club-detail-heading">
+          <span className="fifa-label">CLUB CENTER</span>
+          <h1>{club.name}</h1>
+          <p>{club.abbreviation} · {club.city}, {club.country}</p>
+          <span className="club-league-name">
+            🏆 {league ? league.name : "Non défini"}
+          </span>
+        </div>
       </div>
 
-      <h3>Liste des joueurs ({squad.length})</h3>
-
-      <div className="cards-container">
-
-        {squad.map(player => (
-
-          <div className="card" key={player.id}>
-
-            {player.photo && (
-              <img src={player.photo} alt={player.name} width="70" />
-            )}
-
-            <h4>{player.name}</h4>
-
-            <p>Numéro : {player.number}</p>
-
-            <div className="actions">
-
-              <Link to={`/players/${player.id}`} className="btn btn-primary">
-                Détail
-              </Link>
-
-              <Link to={`/players/${player.id}/edit`} className="btn btn-warning">
-                Modifier
-              </Link>
-
-            </div>
-
+      <div className="club-statistics">
+        <div className="club-stat-card">
+          <span>👤</span>
+          <div>
+            <small>Joueurs</small>
+            <strong>{squad.length}</strong>
           </div>
+        </div>
 
-        ))}
+        <div className="club-stat-card">
+          <span>⚽</span>
+          <div>
+            <small>Matchs joués</small>
+            <strong>{played.length}</strong>
+          </div>
+        </div>
 
+        <div className="club-stat-card">
+          <span>🏆</span>
+          <div>
+            <small>Matchs gagnés</small>
+            <strong>{wins}</strong>
+          </div>
+        </div>
       </div>
 
-      {squad.length === 0 && (
-        <p>Aucun joueur dans ce club.</p>
-      )}
+      <div className="club-squad-section">
+        <div className="club-squad-heading">
+          <div>
+            <span className="fifa-label">TEAM ROSTER</span>
+            <h2>Effectif du club</h2>
+          </div>
+          <span>{squad.length} joueur(s)</span>
+        </div>
 
+        {squad.length === 0 ? (
+          <div className="club-empty">
+            <span>👤</span>
+            <p>Aucun joueur dans ce club.</p>
+          </div>
+        ) : (
+          <div className="club-squad-grid">
+            {squad.map(player => (
+              <div className="club-player-card" key={player.id}>
+                <div className="club-player-photo">
+                  {player.photo ? (
+                    <img src={player.photo} alt={player.name} />
+                  ) : (
+                    <span>👤</span>
+                  )}
+                </div>
+
+                <div className="club-player-info">
+                  <span>#{player.number}</span>
+                  <h3>{player.name}</h3>
+                  <p>{player.position}</p>
+                </div>
+
+                <div className="club-player-actions">
+                  <Link
+                    to={`/players/${player.id}`}
+                    className="league-detail-btn"
+                  >
+                    Détail
+                  </Link>
+
+                  <Link
+                    to={`/players/${player.id}/edit`}
+                    className="league-edit-btn"
+                  >
+                    Modifier
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <Link to={`/clubs/${club.id}/edit`} className="fifa-add-btn">
+        Modifier le club
+      </Link>
     </div>
   );
 }

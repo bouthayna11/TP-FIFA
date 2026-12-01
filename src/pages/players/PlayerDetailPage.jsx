@@ -42,33 +42,132 @@ function PlayerDetailPage() {
   }, 0);
 
   return (
-    <div className="container">
+    <div className="player-detail-page">
 
-      <Link to="/players">Retour aux joueurs</Link>
+      {/* BACK BUTTON */}
+      <Link to="/players" className="player-back-btn">
+        ← Retour aux joueurs
+      </Link>
 
-      <div className="card">
 
-        {player.photo && (
-          <img src={player.photo} alt={player.name} width="120" />
-        )}
+      {/* PLAYER PROFILE */}
+      <div className="player-profile-card">
 
-        <h2>{player.name}</h2>
+        <div className="player-profile-left">
 
-        <p><strong>Pays d'origine :</strong> {player.country || "-"}</p>
+          <span className="fifa-label">
+            EA SPORTS FC • PLAYER PROFILE
+          </span>
 
-        <p><strong>Club :</strong> {club ? club.name : "-"}</p>
+          <div className="player-rating">
+            <span>PLAYER</span>
+            <strong>#{player.number}</strong>
+            <span>{player.position}</span>
+          </div>
 
-        <p><strong>Position :</strong> {player.position}</p>
+          <div className="player-profile-photo">
 
-        <p><strong>Numéro :</strong> {player.number}</p>
+            {player.photo ? (
+              <img
+                src={player.photo}
+                alt={player.name}
+              />
+            ) : (
+              <span>👤</span>
+            )}
 
-        <h3>Statistiques</h3>
+          </div>
 
-        <p>Matchs joués : {played}</p>
+        </div>
 
-        <p>Buts : {goals}</p>
+
+        <div className="player-profile-info">
+
+          <span className="fifa-label">
+            OFFICIAL PLAYER
+          </span>
+
+          <h1>{player.name}</h1>
+
+          <p className="player-profile-club">
+            🛡️ {club ? club.name : "Sans club"}
+          </p>
+
+          <div className="player-profile-divider"></div>
+
+          <div className="player-info-grid">
+
+            <div>
+              <span>ÂGE</span>
+              <strong>{player.age} ans</strong>
+            </div>
+
+            <div>
+              <span>NUMÉRO</span>
+              <strong>#{player.number}</strong>
+            </div>
+
+            <div>
+              <span>POSITION</span>
+              <strong>{player.position}</strong>
+            </div>
+
+            <div>
+              <span>PAYS</span>
+              <strong>{player.country || "-"}</strong>
+            </div>
+
+          </div>
+
+          <Link
+            to={`/players/${player.id}/edit`}
+            className="player-edit-profile-btn"
+          >
+            Modifier le joueur →
+          </Link>
+
+        </div>
 
       </div>
+
+
+      {/* PLAYER STATISTICS */}
+      <section className="player-statistics">
+
+        <div className="player-section-title">
+          <span className="fifa-label">PERFORMANCE</span>
+          <h2>Statistiques du joueur</h2>
+        </div>
+
+        <div className="player-statistics-grid">
+
+          <div className="player-stat-box">
+            <span>⚽</span>
+            <strong>{goals}</strong>
+            <p>Buts marqués</p>
+          </div>
+
+          <div className="player-stat-box">
+            <span>🏟️</span>
+            <strong>{played}</strong>
+            <p>Matchs joués</p>
+          </div>
+
+          <div className="player-stat-box">
+            <span>🎽</span>
+            <strong>#{player.number}</strong>
+            <p>Numéro du joueur</p>
+          </div>
+
+          <div className="player-stat-box">
+            <span>🌍</span>
+            <strong>{player.country || "-"}</strong>
+            <p>Pays d'origine</p>
+          </div>
+
+        </div>
+
+      </section>
 
     </div>
   );

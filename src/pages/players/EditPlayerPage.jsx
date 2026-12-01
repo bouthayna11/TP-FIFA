@@ -45,109 +45,136 @@ function EditPlayerPage() {
 
   if (!player) {
     return (
-      <div className="container">
-        <p>Joueur introuvable.</p>
-        <Link to="/players">Retour aux joueurs</Link>
+      <div className="fifa-form-page">
+
+        <div className="fifa-form-card">
+          <h2>Joueur introuvable</h2>
+          <Link to="/players" className="fifa-cancel-btn">
+            Retour aux joueurs
+          </Link>
+        </div>
+
       </div>
     );
   }
 
   return (
-    <div className="container">
+    <div className="fifa-form-page">
 
-      <h2>Modifier un joueur</h2>
+      <div className="fifa-form-hero">
+        <span className="fifa-label">EA SPORTS FC • MANAGEMENT</span>
+        <h1>EDIT <span>PLAYER</span></h1>
+        <p>Modifiez les informations de votre joueur.</p>
+      </div>
 
-      <form onSubmit={handleSubmit} className="form-container">
+      <div className="fifa-form-card">
 
-        <div className="form-group">
-          <label>Nom</label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
+        <div className="fifa-form-heading">
+          <span className="fifa-label">MODIFICATION</span>
+          <h2>{player.name}</h2>
+          <p>Mettez à jour les informations du joueur.</p>
         </div>
 
-        <div className="form-group">
-          <label>Âge</label>
-          <input
-            type="number"
-            value={age}
-            onChange={(e) => setAge(e.target.value)}
-            required
-          />
-        </div>
+        <form onSubmit={handleSubmit} className="fifa-player-form">
 
-        <div className="form-group">
-          <label>Position</label>
-          <select
-            value={position}
-            onChange={(e) => setPosition(e.target.value)}
-          >
-            <option value="Attaquant">Attaquant</option>
-            <option value="Défenseur">Défenseur</option>
-            <option value="Milieu">Milieu</option>
-            <option value="Gardien">Gardien</option>
-          </select>
-        </div>
+          <div className="fifa-form-group">
+            <label>Nom complet</label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </div>
 
-        <div className="form-group">
-          <label>Numéro</label>
-          <input
-            type="number"
-            value={number}
-            onChange={(e) => setNumber(e.target.value)}
-            required
-          />
-        </div>
+          <div className="fifa-form-row">
 
-        <div className="form-group">
-          <label>Pays</label>
-          <input
-            type="text"
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-            required
-          />
-        </div>
+            <div className="fifa-form-group">
+              <label>Âge</label>
+              <input
+                type="number"
+                value={age}
+                onChange={(e) => setAge(e.target.value)}
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label>Photo (URL)</label>
-          <input
-            type="text"
-            value={photo}
-            onChange={(e) => setPhoto(e.target.value)}
-          />
-        </div>
+            <div className="fifa-form-group">
+              <label>Numéro</label>
+              <input
+                type="number"
+                value={number}
+                onChange={(e) => setNumber(e.target.value)}
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label>Club</label>
-          <select
-            value={clubId}
-            onChange={(e) => setClubId(e.target.value)}
-            required
-          >
-            <option value="">-- Choisir un club --</option>
+          </div>
 
-            {clubs.map(club => (
-              <option key={club.id} value={club.id}>
-                {club.name}
-              </option>
-            ))}
+          <div className="fifa-form-group">
+            <label>Position</label>
+            <select
+              value={position}
+              onChange={(e) => setPosition(e.target.value)}
+            >
+              <option value="Attaquant">Attaquant</option>
+              <option value="Défenseur">Défenseur</option>
+              <option value="Milieu">Milieu</option>
+              <option value="Gardien">Gardien</option>
+            </select>
+          </div>
 
-          </select>
-        </div>
+          <div className="fifa-form-group">
+            <label>Pays</label>
+            <input
+              type="text"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              required
+            />
+          </div>
 
-        <button type="submit" className="btn btn-primary">
-          Modifier
-        </button>
+          <div className="fifa-form-group">
+            <label>Photo du joueur (URL)</label>
+            <input
+              type="text"
+              value={photo}
+              onChange={(e) => setPhoto(e.target.value)}
+            />
+          </div>
 
-        <Link to="/players" className="btn btn-secondary">
-          Retour aux joueurs
-        </Link>
+          <div className="fifa-form-group">
+            <label>Club</label>
+            <select
+              value={clubId}
+              onChange={(e) => setClubId(e.target.value)}
+              required
+            >
+              <option value="">-- Choisir un club --</option>
 
-      </form>
+              {clubs.map(club => (
+                <option key={club.id} value={club.id}>
+                  {club.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="fifa-form-actions">
+
+            <button type="submit" className="fifa-submit-btn">
+              Enregistrer les modifications
+            </button>
+
+            <Link to="/players" className="fifa-cancel-btn">
+              Annuler
+            </Link>
+
+          </div>
+
+        </form>
+
+      </div>
 
     </div>
   );

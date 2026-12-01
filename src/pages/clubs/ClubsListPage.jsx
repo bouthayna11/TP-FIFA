@@ -4,7 +4,6 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 function ClubsListPage() {
-
   const clubs = useSelector(state => state.clubs.clubs);
   const leagues = useSelector(state => state.leagues.leagues);
   const players = useSelector(state => state.players.players);
@@ -21,9 +20,7 @@ function ClubsListPage() {
     return club.leagueId == selectedLeague;
   });
 
-
   const clubsByPlayers = clubsByLeague.filter(club => {
-
     const numberOfPlayers = players.filter(player => {
       return player.clubId == club.id;
     }).length;
@@ -31,31 +28,44 @@ function ClubsListPage() {
     return numberOfPlayers >= minPlayers;
   });
 
-
   const sortedClubs = [...clubsByPlayers].sort((a, b) => {
-
     if (sortOrder === "asc") {
       return a.name.localeCompare(b.name);
     } else {
       return b.name.localeCompare(a.name);
     }
-
   });
 
   return (
-    <div className="container">
+    <div className="club-list-page">
+      <div className="club-list-hero">
+        <div>
+          <span className="fifa-label">CLUB CENTER</span>
+          <h1>Clubs</h1>
+          <p>Découvrez et gérez les équipes de vos championnats.</p>
+        </div>
 
-      <h2>Liste des clubs ({clubs.length})</h2>
+        <div className="club-total">
+          <strong>{clubs.length}</strong>
+          <span>CLUBS</span>
+        </div>
+      </div>
 
-      <Link to="/addclub" className="btn btn-primary">
-        Ajouter un club
-      </Link>
+      <div className="club-list-toolbar">
+        <div>
+          <h2>Tous les clubs</h2>
+          <p>{sortedClubs.length} club(s) affiché(s)</p>
+        </div>
 
-      <div className="filters">
+        <Link to="/addclub" className="fifa-add-btn">
+          + Ajouter un club
+        </Link>
+      </div>
 
+      <div className="club-filters">
         <select
           value={selectedLeague}
-          onChange={(e) => setSelectedLeague(e.target.value)}
+          onChange={e => setSelectedLeague(e.target.value)}
         >
           <option value="">Tous les championnats</option>
 
@@ -69,65 +79,78 @@ function ClubsListPage() {
         <input
           type="number"
           min="0"
-          placeholder="Min joueurs"
+          placeholder="Nombre minimum de joueurs"
           value={minPlayers}
-          onChange={(e) => setMinPlayers(Number(e.target.value))}
+          onChange={e => setMinPlayers(Number(e.target.value))}
         />
 
         <select
           value={sortOrder}
-          onChange={(e) => setSortOrder(e.target.value)}
+          onChange={e => setSortOrder(e.target.value)}
         >
           <option value="asc">A - Z</option>
           <option value="desc">Z - A</option>
         </select>
-
       </div>
 
-      <div className="cards-container">
+      {sortedClubs.length === 0 ? (
+        <div className="club-empty">
+          <span>🏟️</span>
+          <h3>Aucun club trouvé</h3>
+          <p>Essayez de modifier les filtres.</p>
+        </div>
+      ) : (
+        <div className="club-grid">
+          {sortedClubs.map(club => (
+            <div className="club-card" key={club.id}>
+              <div className="club-card-top">
+                <span>{club.abbreviation}</span>
+                <small>#{club.id}</small>
+              </div>
 
-        {sortedClubs.map(club => (
+              <div className="club-card-logo">
+                {club.logo ? (
+                  <img src={club.logo} alt={club.name} />
+                ) : (
+                  <span>🏟️</span>
+                )}
+              </div>
 
-          <div className="card" key={club.id}>
+              <div className="club-card-info">
+                <h3>{club.name}</h3>
+                <p>🌍 {club.country}</p>
+                <span>📍 {club.city}</span>
+              </div>
 
-            {club.logo && (
-              <img
-                src={club.logo}
-                alt={club.name}
-                width="80"
-              />
-            )}
+              <div className="club-card-players">
+                <span>👤</span>
+                <strong>
+                  {players.filter(player =>
+                    player.clubId == club.id
+                  ).length}
+                </strong>
+                <small>Joueurs</small>
+              </div>
 
-            <h3>{club.name}</h3>
+              <div className="club-card-actions">
+                <Link
+                  to={`/clubs/${club.id}`}
+                  className="league-detail-btn"
+                >
+                  Détail
+                </Link>
 
-            <p>
-              {players.filter(player =>
-                player.clubId == club.id
-              ).length} joueur(s)
-            </p>
-
-            <div className="actions">
-
-              <Link to={`/clubs/${club.id}`} className="btn btn-primary">
-                Détail
-              </Link>
-
-              <Link to={`/clubs/${club.id}/edit`} className="btn btn-warning">
-                Modifier
-              </Link>
-
+                <Link
+                  to={`/clubs/${club.id}/edit`}
+                  className="league-edit-btn"
+                >
+                  Modifier
+                </Link>
+              </div>
             </div>
-
-          </div>
-
-        ))}
-
-      </div>
-
-      {sortedClubs.length === 0 && (
-        <p>Aucun club trouvé.</p>
+          ))}
+        </div>
       )}
-
     </div>
   );
 }

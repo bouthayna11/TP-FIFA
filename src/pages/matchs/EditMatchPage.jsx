@@ -4,31 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { updateMatch } from "../../redux/actions/matchActions";
 
-function EditMatchPage() {
-
-  const { id } = useParams();
-
-  const m = useSelector(state =>
-    state.matches.matchs.find(match => Number(match.id) === Number(id))
-  );
-
-  const leagues = useSelector(state => state.leagues.leagues);
-  const clubs = useSelector(state => state.clubs.clubs);
-  const players = useSelector(state => state.players.players);
-
+function EditMatchForm({ m, leagues, clubs, players }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  if (!m) {
-    return (
-      <div className="container">
-        <p>Match introuvable.</p>
-        <Link to="/matchs" className="btn btn-secondary">
-          Retour aux matchs
-        </Link>
-      </div>
-    );
-  }
 
   const [leagueId, setLeagueId] = useState(m.leagueId);
   const [homeClubId, setHomeClubId] = useState(m.homeClubId);
@@ -77,151 +55,201 @@ function EditMatchPage() {
   };
 
   return (
-    <div className="container">
+    <div className="fifa-form-page">
+      <div className="fifa-form-hero">
+        <span className="fifa-label">MATCH CENTER</span>
+        <h1>Modifier le match</h1>
+        <p>Mettez à jour les informations de la rencontre.</p>
+      </div>
 
-      <h2>Modifier un match</h2>
-
-      <form onSubmit={handleSubmit} className="form-container">
-
-        <div className="form-group">
-          <label>League</label>
-          <select
-            value={leagueId}
-            onChange={e => {
-              setLeagueId(e.target.value);
-              setHomeClubId("");
-              setAwayClubId("");
-              setScorers([]);
-            }}
-            required
-          >
-            {leagues.map(league => (
-              <option key={league.id} value={league.id}>
-                {league.name}
-              </option>
-            ))}
-          </select>
+      <div className="fifa-form-card">
+        <div className="fifa-form-heading">
+          <span>⚽</span>
+          <div>
+            <h2>Informations du match</h2>
+            <p>Modifiez les détails ci-dessous.</p>
+          </div>
         </div>
 
-        <div className="form-group">
-          <label>Home Club</label>
-          <select
-            value={homeClubId}
-            onChange={e => {
-              setHomeClubId(e.target.value);
-              setScorers([]);
-            }}
-            required
-          >
-            {leagueClubs.map(club => (
-              <option key={club.id} value={club.id}>
-                {club.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <form onSubmit={handleSubmit} className="fifa-player-form">
+          <div className="fifa-form-group">
+            <label>Championnat</label>
+            <select
+              value={leagueId}
+              onChange={e => {
+                setLeagueId(e.target.value);
+                setHomeClubId("");
+                setAwayClubId("");
+                setScorers([]);
+              }}
+              required
+            >
+              {leagues.map(league => (
+                <option key={league.id} value={league.id}>
+                  {league.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="form-group">
-          <label>Away Club</label>
-          <select
-            value={awayClubId}
-            onChange={e => {
-              setAwayClubId(e.target.value);
-              setScorers([]);
-            }}
-            required
-          >
-            {leagueClubs.map(club => (
-              <option key={club.id} value={club.id}>
-                {club.name}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div className="fifa-form-row">
+            <div className="fifa-form-group">
+              <label>Club domicile</label>
+              <select
+                value={homeClubId}
+                onChange={e => {
+                  setHomeClubId(e.target.value);
+                  setScorers([]);
+                }}
+                required
+              >
+                {leagueClubs.map(club => (
+                  <option key={club.id} value={club.id}>
+                    {club.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-        <div className="form-group">
-          <label>Date</label>
-          <input
-            type="datetime-local"
-            value={date}
-            onChange={e => setDate(e.target.value)}
-            required
-          />
-        </div>
+            <div className="fifa-form-group">
+              <label>Club extérieur</label>
+              <select
+                value={awayClubId}
+                onChange={e => {
+                  setAwayClubId(e.target.value);
+                  setScorers([]);
+                }}
+                required
+              >
+                {leagueClubs.map(club => (
+                  <option key={club.id} value={club.id}>
+                    {club.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-        <div className="form-group">
-          <label>Status</label>
-          <select
-            value={status}
-            onChange={e => setStatus(e.target.value)}
-          >
-            <option>À venir</option>
-            <option>En cours</option>
-            <option>Terminé</option>
-          </select>
-        </div>
+          <div className="fifa-form-group">
+            <label>Date et heure</label>
+            <input
+              type="datetime-local"
+              value={date}
+              onChange={e => setDate(e.target.value)}
+              required
+            />
+          </div>
 
-        <div className="form-group">
-          <label>Home Score</label>
-          <input
-            type="number"
-            min="0"
-            value={homeScore}
-            onChange={e => setHomeScore(e.target.value)}
-          />
-        </div>
+          <div className="fifa-form-group">
+            <label>Statut</label>
+            <select
+              value={status}
+              onChange={e => setStatus(e.target.value)}
+            >
+              <option>À venir</option>
+              <option>En cours</option>
+              <option>Terminé</option>
+            </select>
+          </div>
 
-        <div className="form-group">
-          <label>Away Score</label>
-          <input
-            type="number"
-            min="0"
-            value={awayScore}
-            onChange={e => setAwayScore(e.target.value)}
-          />
-        </div>
+          <div className="fifa-form-row">
+            <div className="fifa-form-group">
+              <label>Score domicile</label>
+              <input
+                type="number"
+                min="0"
+                value={homeScore}
+                onChange={e => setHomeScore(e.target.value)}
+              />
+            </div>
 
-        <div className="form-group">
-          <label>Duration</label>
-          <input
-            type="number"
-            min="0"
-            value={duration}
-            onChange={e => setDuration(e.target.value)}
-          />
-        </div>
+            <div className="fifa-form-group">
+              <label>Score extérieur</label>
+              <input
+                type="number"
+                min="0"
+                value={awayScore}
+                onChange={e => setAwayScore(e.target.value)}
+              />
+            </div>
+          </div>
 
-        <div className="form-group">
-          <label>Scorers</label>
-          <select
-            multiple
-            value={scorers.map(String)}
-            onChange={e => {
-              const ids = Array.from(e.target.selectedOptions).map(option =>
-                Number(option.value)
-              );
+          <div className="fifa-form-group">
+            <label>Durée (minutes)</label>
+            <input
+              type="number"
+              min="0"
+              value={duration}
+              onChange={e => setDuration(e.target.value)}
+            />
+          </div>
 
-              setScorers(ids);
-            }}
-          >
-            {matchPlayers.map(player => (
-              <option key={player.id} value={player.id}>
-                {player.name}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div className="fifa-form-group">
+            <label>Buteurs</label>
+            <select
+              multiple
+              value={scorers.map(String)}
+              onChange={e => {
+                const ids = Array.from(e.target.selectedOptions).map(option =>
+                  Number(option.value)
+                );
+                setScorers(ids);
+              }}
+            >
+              {matchPlayers.map(player => (
+                <option key={player.id} value={player.id}>
+                  {player.name}
+                </option>
+              ))}
+            </select>
+            <small className="fifa-form-help">
+              Maintenez Ctrl (ou Cmd sur Mac) pour sélectionner plusieurs joueurs.
+            </small>
+          </div>
 
-        <button type="submit" className="btn btn-primary">
-          Modifier
-        </button>
+          <div className="fifa-form-actions">
+            <button type="submit" className="fifa-submit-btn">
+              Enregistrer les modifications
+            </button>
+            <Link to="/matchs" className="fifa-cancel-btn">
+              Annuler
+            </Link>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
 
-        <Link to="/matchs" className="btn btn-secondary">
+function EditMatchPage() {
+  const { id } = useParams();
+
+  const m = useSelector(state =>
+    state.matches.matchs.find(match => Number(match.id) === Number(id))
+  );
+
+  const leagues = useSelector(state => state.leagues.leagues);
+  const clubs = useSelector(state => state.clubs.clubs);
+  const players = useSelector(state => state.players.players);
+
+  if (!m) {
+    return (
+      <div className="fifa-empty-page">
+        <h2>Match introuvable</h2>
+        <Link to="/matchs" className="fifa-cancel-btn">
           Retour aux matchs
         </Link>
+      </div>
+    );
+  }
 
-      </form>
-    </div>
+  return (
+    <EditMatchForm
+      m={m}
+      leagues={leagues}
+      clubs={clubs}
+      players={players}
+    />
   );
 }
 

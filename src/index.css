@@ -1,70 +1,52 @@
+/* ================= ROOT ================= */
 
 :root {
-  --dark: #3b1d5e;
-  --green: #a855f7;
-  --green-dark: #7e22ce;
-  --green-light: #e9d5ff;
-  --green-soft: #f5e9ff;
+  --dark: #101820;
+  --dark-light: #202b35;
 
-  --bg: #fdf7fc;
+  --green: #b8f500;
+  --green-dark: #91c400;
+  --green-light: #eaffb5;
+  --green-soft: #f4fbdc;
+
+  --bg: #f3f5f6;
   --card: #ffffff;
-  --text: #382747;
-  --muted: #8b7899;
-  --border: #f0dff5;
+  --text: #17212b;
+  --muted: #77838d;
+  --border: #e3e8eb;
 
-  --radius: 16px;
-  --shadow: 0 4px 15px rgba(126, 34, 206, .07);
-  --shadow-lg: 0 12px 30px rgba(126, 34, 206, .13);
+  --radius: 14px;
+  --shadow: 0 4px 15px rgba(16, 24, 32, .06);
+  --shadow-lg: 0 12px 30px rgba(16, 24, 32, .12);
+
+  /* dark FIFA theme (repeated colors) */
+  --lime: #c8ff00;
+  --panel: #17232b;
+  --panel-2: #1b272f;
+  --panel-3: #26343c;
+  --line: #35434b;
+  --soft: #aab7bd;
+  --dim: #8d9aa1;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* ================= GLOBAL ================= */
 
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: "Inter", system-ui, Arial, sans-serif;
-  background: #ffffff;
+  background: var(--bg);
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
 }
 
-body:has(.auth-card) {
-  background: #ffffff;
-}
-
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-h2 {
-  font-size: 1.8rem;
-  color: var(--dark);
-  margin-bottom: 18px;
-}
-
-h3 {
-  font-size: 1.15rem;
-  color: var(--dark);
-}
-
-h4 {
-  color: var(--dark);
-}
-
-p {
-  color: var(--muted);
-}
-
-img {
-  max-width: 100%;
-  object-fit: contain;
-}
+a { text-decoration: none; color: inherit; }
+h1, h2, h3, h4 { color: var(--dark); line-height: 1.3; }
+h2 { font-size: 1.8rem; margin-bottom: 18px; font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { color: var(--muted); }
+img { max-width: 100%; object-fit: contain; }
 
 /* ================= BUTTONS ================= */
 
@@ -76,9 +58,9 @@ button,
   gap: 7px;
   font: inherit;
   font-size: .9rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 10px 17px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: white;
   color: var(--dark);
@@ -87,54 +69,20 @@ button,
 }
 
 button:hover,
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
 button:active,
-.btn:active {
-  transform: scale(.97);
-}
+.btn:active { transform: scale(.97); }
 
 .btn-primary,
-button[type="submit"] {
-  background: var(--green);
-  border-color: var(--green);
-  color: white;
-}
+button[type="submit"] { background: var(--green); border-color: var(--green); color: var(--dark); }
 
 .btn-primary:hover,
-button[type="submit"]:hover {
-  background: var(--green-dark);
-  color: white;
-}
+button[type="submit"]:hover { background: var(--green-dark); border-color: var(--green-dark); }
 
-.btn-warning {
-  background: #fff0f6;
-  border-color: #f9a8d4;
-  color: #be185d;
-}
-
-.btn-warning:hover {
-  background: #fce7f3;
-}
-
-.btn-danger {
-  background: #fee2e2;
-  border-color: #fecaca;
-  color: #b91c1c;
-}
-
-.btn-danger:hover {
-  background: #fecaca;
-}
-
-.btn-secondary {
-  background: #f3e8ff;
-  color: #6b21a8;
-  border-color: #e9d5ff;
-}
+.btn-secondary { background: #e9eef1; color: var(--dark); border-color: #dce3e7; }
+.btn-warning { background: #fff5dc; border-color: #f4d58b; color: #946200; }
+.btn-danger { background: #fee9e9; border-color: #f5c2c2; color: #b42323; }
 
 /* ================= NAVBAR ================= */
 
@@ -146,56 +94,24 @@ nav {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 13px 5%;
+  padding: 14px 5%;
   background: var(--dark);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
 }
 
-nav a button {
-  background: transparent;
-  border: none;
-  color: #e9d5ff;
-  padding: 9px 15px;
-}
-
-nav a button:hover {
-  background: rgba(255, 255, 255, .09);
-  color: white;
-  box-shadow: none;
-}
-
-nav a.active button {
-  background: rgba(232, 121, 249, .16);
-  color: #f0abfc;
-}
-
-nav a:first-child button {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #f0abfc;
-}
-
-nav a.logout {
-  margin-left: auto;
-}
-
-nav a.logout button {
-  background: rgba(239, 68, 68, .15);
-  color: #fca5a5;
-}
+nav a button { background: transparent; border: none; color: #d6dee3; padding: 9px 14px; border-radius: 7px; }
+nav a button:hover { background: rgba(255, 255, 255, .09); color: var(--green); box-shadow: none; }
+nav a.active button { background: rgba(184, 245, 0, .13); color: var(--green); }
+nav a:first-child button { font-size: 1.2rem; font-weight: 900; color: var(--green); }
+nav a.logout { margin-left: auto; }
+nav a.logout button { background: rgba(255, 80, 80, .12); color: #ffaaaa; }
 
 /* ================= PAGE ================= */
 
 .page,
-.container {
-  width: 92%;
-  max-width: 1200px;
-  margin: 35px auto 60px;
-}
+.container { width: 92%; max-width: 1200px; margin: 35px auto 60px; }
 
-.page > p {
-  margin: 6px 0;
-}
+.page > p { margin: 6px 0; }
 
 .page-header {
   display: flex;
@@ -203,19 +119,14 @@ nav a.logout button {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 15px;
-  margin-bottom: 25px;
+  margin: 30px 0 20px;
 }
 
-.back {
-  display: inline-block;
-  margin-bottom: 20px;
-  color: var(--muted);
-  font-weight: 600;
-}
+.page-header h2 { margin-bottom: 6px; font-weight: 800; }
+.page-header p { color: var(--muted); }
 
-.back:hover {
-  color: var(--green);
-}
+.back { display: inline-block; margin-bottom: 20px; color: var(--muted); font-weight: 600; }
+.back:hover { color: var(--green-dark); }
 
 .section-title {
   margin: 30px 0 15px;
@@ -224,10 +135,11 @@ nav a.logout button {
   border-left: 4px solid var(--green);
 }
 
-/* ================= FILTERS ================= */
+/* ================= FILTERS (light theme) ================= */
 
 .filters {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
   background: white;
@@ -244,8 +156,8 @@ textarea {
   font: inherit;
   font-size: .92rem;
   padding: 11px 14px;
-  border: 1px solid #e5d4ed;
-  border-radius: 10px;
+  border: 1px solid #dce3e7;
+  border-radius: 8px;
   background: white;
   color: var(--text);
   outline: none;
@@ -254,22 +166,14 @@ textarea {
 
 input:focus,
 select:focus,
-textarea:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, .12);
-}
+textarea:focus { border-color: var(--green-dark); box-shadow: 0 0 0 3px rgba(184, 245, 0, .17); }
 
-input:disabled {
-  background: #f5f0f8;
-  color: var(--muted);
-}
+input:disabled { background: #edf0f2; color: var(--muted); }
 
-.filters input {
-  min-width: 190px;
-  flex: 1;
-}
+.filters input,
+.filters select { min-width: 160px; flex: 1; }
 
-/* ================= CARDS ================= */
+/* ================= CARDS (light theme) ================= */
 
 .cards,
 .cards-container {
@@ -295,222 +199,131 @@ input:disabled {
 }
 
 .cards > div:hover,
-.cards-container > .card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-  border-color: #e9a8f5;
-}
+.cards-container > .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--green-dark); }
 
 .cards h3,
 .cards h4,
-.cards-container h3 {
-  margin: 5px 0;
-}
+.cards-container h3 { margin: 5px 0; }
 
 .cards p,
-.cards-container p {
-  font-size: .92rem;
-}
+.cards-container p { font-size: .92rem; }
 
 .cards img,
-.cards-container img {
-  width: 85px;
-  height: 85px;
-  object-fit: contain;
-  margin-bottom: 8px;
-}
+.cards-container img { width: 85px; height: 85px; object-fit: contain; margin-bottom: 8px; }
 
 /* ================= ACTIONS ================= */
 
 .actions,
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-  margin-top: 12px;
-}
+.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 12px; }
 
 .actions a,
-.btn-row a {
-  display: inline-flex;
-}
+.btn-row a { display: inline-flex; }
 
-.actions .btn {
-  font-size: .83rem;
-  padding: 8px 13px;
-}
+.actions .btn { font-size: .83rem; padding: 8px 13px; }
 
 /* ================= BADGES ================= */
 
-.badge {
-  display: inline-block;
-  font-size: .75rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 30px;
-}
+.badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 5px 12px; border-radius: 30px; }
+.badge-green { background: var(--green-soft); color: #496300; }
+.badge-blue { background: #e1efff; color: #1d5c9e; }
+.badge-orange { background: #fff0d6; color: #986000; }
+.badge-red { background: #fee2e2; color: #b91c1c; }
+.badge-gray { background: #edf0f2; color: #59656e; }
 
-.badge-green {
-  background: #f3e8ff;
-  color: #7e22ce;
-}
+/* ================= STATISTICS (light theme) ================= */
 
-.badge-blue {
-  background: #e0e7ff;
-  color: #4338ca;
-}
+.stats,
+.dashboard { display: grid; gap: 18px; margin: 25px 0 40px; grid-template-columns: repeat(4, 1fr); }
 
-.badge-orange {
-  background: #fce7f3;
-  color: #be185d;
-}
-
-.badge-red {
-  background: #fee2e2;
-  color: #b91c1c;
-}
-
-.badge-gray {
-  background: #f1eaf5;
-  color: #6b5b78;
-}
-
-/* ================= STATISTICS ================= */
-
-.stats {
-  display: grid;
-  gap: 18px;
-  margin: 25px 0;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-
-.stat {
+.stat,
+.dashboard .stat {
   background: white;
   border-radius: var(--radius);
   padding: 23px;
   box-shadow: var(--shadow);
+  border: 1px solid var(--border);
   border-top: 4px solid var(--green);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
 }
 
-.stat b {
-  font-size: 2.1rem;
-  color: var(--green);
-  line-height: 1.2;
+.stat b { font-size: 2.1rem; color: var(--dark); line-height: 1.2; font-weight: 900; }
+.stat span { color: var(--muted); font-weight: 600; font-size: .9rem; }
+
+/* ================= HERO (light theme) ================= */
+
+.hero {
+  padding: 35px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #101820, #263746);
+  color: white;
+  border-left: 6px solid var(--green);
+  box-shadow: var(--shadow-lg);
 }
 
-.stat span {
-  color: var(--muted);
-  font-weight: 600;
-  font-size: .9rem;
-}
+.hero h1 { font-size: 30px; margin-bottom: 12px; color: var(--green); font-weight: 900; }
+.hero h2,
+.hero h3 { color: white; }
+.hero p { color: #d1dce3; font-size: 16px; }
+.hero > div:last-child { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 
 /* ================= DETAIL HERO ================= */
 
-.hero {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-wrap: wrap;
-  background: white;
-  border-radius: var(--radius);
-  padding: 30px;
-  box-shadow: var(--shadow);
-  border-left: 6px solid var(--green);
-}
-
-.hero > div:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
+.meta { display: flex; flex-wrap: wrap; gap: 9px; }
 
 .meta > span {
   background: var(--green-soft);
-  color: #6b21a8;
+  color: #496300;
   font-size: .86rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 6px 13px;
   border-radius: 30px;
 }
 
-.meta.center {
-  justify-content: center;
-  margin: 18px 0;
-}
+.meta.center { justify-content: center; margin: 18px 0; }
+.center-btn { text-align: center; margin: 18px 0; }
 
-.center-btn {
-  text-align: center;
-  margin: 18px 0;
-}
+/* ================= MATCH (light theme) ================= */
 
-/* ================= MATCH ================= */
-
-.versus {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-weight: 700;
-  color: var(--dark);
-}
-
-.versus b {
-  color: var(--green);
-  font-size: 1.3rem;
-}
-
-.versus span {
-  font-size: 1.05rem;
-}
+.versus { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 700; color: var(--dark); }
+.versus b,
+.match-vs { color: var(--green-dark); font-size: 1.3rem; font-weight: 900; }
+.versus span { font-size: 1.05rem; }
 
 .scoreboard {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 18px;
-  background: linear-gradient(135deg, #4c1d70, #a855f7, #db2777);
+  background: linear-gradient(120deg, #101820, #263746);
   color: white;
   border-radius: var(--radius);
   padding: 38px 22px;
   box-shadow: var(--shadow-lg);
   text-align: center;
+  border-bottom: 5px solid var(--green);
 }
 
-.scoreboard h3 {
-  color: white;
-  font-size: 1.4rem;
-}
-
-.scoreboard .team span {
-  color: #fce7f3;
-  font-size: .85rem;
-  font-weight: 600;
-}
+.scoreboard h3 { color: white; font-size: 1.4rem; }
+.scoreboard .team span { color: #d1dce3; font-size: .85rem; font-weight: 600; }
 
 .scoreboard .score {
   font-size: 2.8rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: .05em;
-  background: rgba(255, 255, 255, .14);
+  color: var(--green);
+  background: rgba(255, 255, 255, .10);
   padding: 10px 26px;
   border-radius: 14px;
 }
 
-/* ================= FORMS ================= */
+/* ================= FORMS (light theme) ================= */
 
 .form-card,
-.auth-card {
+.auth-card,
+.form-container {
   background: white;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -519,456 +332,1220 @@ input:disabled {
   border-top: 5px solid var(--green);
 }
 
-.form-card {
-  max-width: 550px;
-  margin: 35px auto 60px;
-}
+.form-card { max-width: 550px; margin: 35px auto 60px; }
+.auth-card { max-width: 420px; margin: 70px auto; }
 
-.auth-card {
-  max-width: 420px;
-  margin: 70px auto;
+.form-container {
+  max-width: 700px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .form-card h2,
-.auth-card h2 {
-  margin-bottom: 25px;
-  font-size: 1.55rem;
-}
+.auth-card h2 { margin-bottom: 25px; font-size: 1.55rem; font-weight: 800; }
+.auth-card h2 { text-align: center; }
 
-.auth-card h2 {
-  text-align: center;
-}
+form > div { display: flex; flex-direction: column; gap: 7px; margin-bottom: 17px; }
 
-form > div {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 17px;
-}
-
-form label {
-  font-size: .88rem;
-  font-weight: 700;
-  color: #554064;
-}
+form label,
+.form-group label { font-size: .88rem; font-weight: 700; color: var(--dark); }
 
 form input,
 form select,
-form textarea {
-  width: 100%;
-  padding: 12px 14px;
-}
+form textarea { width: 100%; padding: 12px 14px; }
 
-select[multiple] {
-  min-height: 130px;
-}
+.form-group { display: flex; flex-direction: column; gap: 9px; }
+.form-group input,
+.form-group select { width: 100%; }
 
-form > .form-actions {
-  flex-direction: row;
-  gap: 12px;
-  margin: 25px 0 0;
-}
+select[multiple] { min-height: 130px; }
 
-.form-actions button {
-  padding: 11px 20px;
-}
+form > .form-actions { flex-direction: row; gap: 12px; margin: 25px 0 0; }
+.form-actions button { padding: 11px 20px; }
 
-.auth-card form > button {
-  width: 100%;
-  margin-top: 5px;
-  padding: 13px;
-  font-size: .95rem;
-}
+.auth-card form > button { width: 100%; margin-top: 5px; padding: 13px; font-size: .95rem; }
+.auth-card p { text-align: center; margin-top: 18px; font-size: .92rem; }
 
-.auth-card p {
-  text-align: center;
-  margin-top: 18px;
-  font-size: .92rem;
-}
-
-.auth-card p a {
-  color: var(--green-dark);
-  font-weight: 700;
-}
+.auth-card p a,
+.form-container > a { color: var(--green-dark); font-weight: 800; }
 
 .auth-card p[style*="color: red"] {
-  background: #fff1f2;
+  background: #fff1f1;
   color: #dc3545 !important;
   padding: 10px;
   border-radius: 9px;
   margin: 0 0 16px;
 }
 
-/* ================= RESPONSIVE ================= */
+.form-container button { align-self: end; }
 
-@media (max-width: 640px) {
-  nav {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  nav a.logout {
-    margin-left: 0;
-  }
-
-  .page,
-  .container {
-    width: 94%;
-    margin-top: 22px;
-  }
-
-  .page-header {
-    align-items: flex-start;
-  }
-
-  .hero {
-    padding: 21px;
-  }
-
-  .scoreboard {
-    grid-template-columns: 1fr;
-  }
-
-  .scoreboard .score {
-    font-size: 2.2rem;
-  }
-
-  .filters input,
-  .filters select {
-    width: 100%;
-  }
-
-  .form-card,
-  .auth-card {
-    margin: 22px 12px;
-    padding: 23px;
-  }
-
-  .cards,
-  .cards-container {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ================= HOME PAGE ================= */
-
-.hero {
-  padding: 35px;
-  margin-bottom: 30px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #6b21a8, #a855f7, #db2777);
-  color: white;
-}
-
-.hero h1 {
-  font-size: 30px;
-  margin-bottom: 12px;
-  color: white;
-}
-
-.hero p {
-  color: #fce7f3;
-  font-size: 16px;
-}
-
-.dashboard {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin: 25px 0 40px;
-}
-
-.dashboard .stat {
-  padding: 25px;
-  border-radius: 15px;
-  background: white;
-  border: 1px solid #f0dff5;
-  box-shadow: 0 4px 15px rgba(126, 34, 206, .07);
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.dashboard .stat span {
-  color: #8b7899;
-  font-size: 15px;
-}
-
-.dashboard .stat b {
-  font-size: 30px;
-  color: #a855f7;
-}
-
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin: 30px 0 20px;
-}
-
-.page-header h2 {
-  margin-bottom: 6px;
-}
-
-.page-header p {
-  color: #8b7899;
-}
-
-.match-vs {
-  color: #a855f7;
-  font-weight: bold;
-  margin: 8px 0;
-}
-
-@media (max-width: 768px) {
-  .dashboard {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .page-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero h1 {
-    font-size: 23px;
-  }
-}
-
-@media (max-width: 420px) {
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ================= MATCHES PAGES ================= */
-
-/* Page titles */
-
-.container > h2 {
-  color: #4c1d70;
-  font-size: 26px;
-  margin-bottom: 25px;
-  font-weight: 700;
-}
-
-/* Filters */
-
-.filters {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin: 25px 0;
-  padding: 18px;
-  background: white;
-  border: 1px solid #f0dff5;
-  border-radius: 14px;
-}
-
-.filters input,
-.filters select {
-  flex: 1;
-  min-width: 160px;
-  padding: 12px 14px;
-  border: 1px solid #e5d4ed;
-  border-radius: 9px;
-  outline: none;
-  font-size: 14px;
-  background: #fff;
-}
-
-.filters input:focus,
-.filters select:focus {
-  border-color: #a855f7;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.10);
-}
-
-/* Match cards */
-
-.cards-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-  margin-top: 25px;
-}
-
-.cards-container .card {
-  background: white;
-  border: 1px solid #f0dff5;
-  border-radius: 15px;
-  padding: 23px;
-  box-shadow: 0 4px 15px rgba(126, 34, 206, 0.05);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.cards-container .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(126, 34, 206, 0.10);
-}
-
-.cards-container .card h3 {
-  color: #4c1d70;
-  font-size: 19px;
-  margin-bottom: 15px;
-}
-
-.cards-container .card p {
-  color: #8b7899;
-  margin: 12px 0;
-}
-
-/* Actions */
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 17px;
-  border: none;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.btn-primary {
-  background: #a855f7;
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #7e22ce;
-}
-
-.btn-warning {
-  background: #fce7f3;
-  color: #9d174d;
-  border: 1px solid #f9a8d4;
-}
-
-.btn-warning:hover {
-  background: #fbcfe8;
-}
-
-/* Match detail */
+/* ================= DETAIL CARD (light theme) ================= */
 
 .container > .card {
   max-width: 750px;
   margin: 25px auto;
   padding: 30px;
   background: white;
-  border: 1px solid #f0dff5;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 5px 20px rgba(126, 34, 206, 0.06);
+  box-shadow: var(--shadow);
 }
 
-.container > .card h3 {
-  color: #4c1d70;
-  font-size: 21px;
-  margin: 22px 0 15px;
-}
+.container > .card h3 { color: var(--dark); font-size: 21px; margin: 22px 0 15px; }
 
 .container > .card p {
   padding: 10px 12px;
   margin: 8px 0;
-  background: #fcf5ff;
+  background: #f3f5f6;
   border-radius: 8px;
-  color: #655477;
+  color: #59656e;
 }
 
-.container > .card strong {
-  color: #4c1d70;
+.container > .card strong { color: var(--dark); }
+
+/* ---- light theme responsive ---- */
+
+@media (max-width: 768px) {
+  .dashboard,
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .hero h1 { font-size: 23px; }
 }
-
-/* Forms */
-
-.form-container {
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 30px;
-  background: white;
-  border: 1px solid #f0dff5;
-  border-radius: 16px;
-  box-shadow: 0 5px 20px rgba(126, 34, 206, 0.06);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.form-group label {
-  color: #4c1d70;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #e5d4ed;
-  border-radius: 9px;
-  background: white;
-  outline: none;
-  font-size: 14px;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: #a855f7;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.10);
-}
-
-.form-group select[multiple] {
-  min-height: 120px;
-}
-
-.form-container button {
-  align-self: end;
-}
-
-.form-container > a {
-  align-self: center;
-  color: #9333ea;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-/* Responsive */
 
 @media (max-width: 650px) {
-  .filters {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
+  nav { flex-direction: column; align-items: stretch; }
+  nav a.logout { margin-left: 0; }
+  .page,
+  .container { width: 94%; margin-top: 22px; }
+  .hero { padding: 21px; }
+  .scoreboard { grid-template-columns: 1fr; }
+  .scoreboard .score { font-size: 2.2rem; }
+  .filters { flex-direction: column; align-items: stretch; }
   .filters input,
-  .filters select {
-    width: 100%;
-  }
+  .filters select { width: 100%; }
+  .form-card,
+  .auth-card,
+  .form-container { margin: 22px 12px; padding: 23px; }
+  .form-container { grid-template-columns: 1fr; }
+  .cards,
+  .cards-container { grid-template-columns: 1fr; }
+  .container > .card { padding: 20px; }
+}
 
-  .form-container {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
+@media (max-width: 420px) {
+  .dashboard,
+  .stats { grid-template-columns: 1fr; }
+}
 
-  .container > .card {
-    padding: 20px;
-  }
+
+/* ==========================================================
+   DARK FIFA THEME — SHARED COMPONENTS
+   (everything that was repeated in many pages is grouped here)
+========================================================== */
+
+/* ----- page wrappers ----- */
+
+.home-page,
+.players-page,
+.player-detail-page,
+.fifa-form-page {
+  margin: auto;
+  padding: 30px 35px 60px;
+  color: #fff;
+}
+
+.home-page,
+.players-page { max-width: 1400px; }
+.player-detail-page { max-width: 1200px; }
+.fifa-form-page { max-width: 1100px; }
+
+.match-list-page,
+.match-detail-page,
+.league-list-page,
+.league-detail-page,
+.club-list-page,
+.club-detail-page {
+  width: min(1150px, 92%);
+  margin: 45px auto;
+  color: #fff;
+}
+
+.about-page { width: min(1100px, 92%); margin: 45px auto; color: #fff; }
+
+/* ----- small label ("FIFA ...") ----- */
+
+.fifa-label { color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+
+/* ----- big hero banners ----- */
+
+.players-hero,
+.fifa-form-hero {
+  background: linear-gradient(110deg, var(--panel), #263b36);
+  border-bottom: 4px solid var(--lime);
+  border-radius: 7px;
+}
+
+.match-list-hero,
+.league-list-hero,
+.club-list-hero,
+.about-hero,
+.league-detail-hero,
+.club-detail-hero {
+  border-radius: 18px;
+  border: 1px solid #40534a;
+  background: linear-gradient(120deg, #263b36, #111b22);
+}
+
+.match-list-hero { background: linear-gradient(120deg, #202e36, #111b22); border-color: var(--line); }
+
+.match-list-hero,
+.league-list-hero,
+.club-list-hero {
+  padding: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.players-hero h1,
+.fifa-form-hero h1 { margin: 15px 0 10px; font-weight: 900; letter-spacing: -2px; }
+.players-hero h1 { font-size: clamp(35px, 5vw, 55px); }
+.fifa-form-hero h1 { font-size: clamp(35px, 5vw, 50px); }
+
+.home-hero h1 span,
+.players-hero h1 span,
+.fifa-form-hero h1 span { color: var(--lime); }
+
+.match-list-hero h1,
+.match-detail-hero h1,
+.league-list-hero h1,
+.club-list-hero h1 { font-size: 36px; font-weight: 900; margin: 12px 0; }
+
+.match-list-hero h1,
+.match-detail-hero h1 { font-size: 34px; }
+
+.match-list-hero p,
+.match-detail-hero p,
+.league-list-hero p,
+.club-list-hero p,
+.about-hero p,
+.players-hero p,
+.fifa-form-hero p { color: var(--soft); }
+
+.match-list-hero p,
+.match-detail-hero p,
+.league-list-hero p,
+.club-list-hero p { margin: 0; }
+
+.players-hero p { font-size: 14px; }
+.fifa-form-hero p { font-size: 13px; }
+
+/* ----- round "total" counter ----- */
+
+.match-total,
+.league-total,
+.club-total {
+  width: 105px;
+  height: 105px;
+  border: 2px solid var(--lime);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.match-total strong,
+.league-total strong,
+.club-total strong { color: var(--lime); font-size: 32px; }
+
+.match-total span,
+.league-total span,
+.club-total span { color: var(--soft); font-size: 10px; letter-spacing: 1px; }
+
+/* ----- section headings (h2) ----- */
+
+.home-section-heading h2,
+.players-heading h2,
+.player-section-title h2 { margin: 8px 0; font-size: 27px; font-weight: 900; }
+
+.home-section-heading h2 { color: #fff; }
+
+/* ----- toolbars ----- */
+
+.match-list-toolbar,
+.match-list-card-top,
+.match-list-card-bottom,
+.match-list-actions,
+.league-list-toolbar,
+.club-list-toolbar,
+.league-card-top,
+.club-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.match-list-toolbar,
+.league-list-toolbar,
+.club-list-toolbar { margin-bottom: 22px; }
+
+.match-list-toolbar h2,
+.league-list-toolbar h2,
+.club-list-toolbar h2 { margin: 0 0 5px; }
+
+.match-list-toolbar p,
+.league-list-toolbar p,
+.club-list-toolbar p { color: #9ba8af; margin: 0; font-size: 13px; }
+
+.league-card-top { gap: 10px; }
+.match-list-actions { gap: 8px; }
+
+/* ----- filters (dark) ----- */
+
+.match-filters,
+.league-filters,
+.club-filters { display: grid; gap: 12px; margin-bottom: 25px; }
+
+.match-filters { grid-template-columns: 2fr 1fr 1fr; }
+.league-filters { grid-template-columns: 1fr 1fr; }
+.club-filters { grid-template-columns: 1fr 1fr 1fr; }
+
+.match-filters input,
+.match-filters select,
+.league-filters select,
+.club-filters input,
+.club-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #35444d;
+  border-radius: 8px;
+  background: #202b33;
+  color: white;
+  outline: none;
+}
+
+.players-filters input,
+.players-filters select,
+.fifa-form-group input,
+.fifa-form-group select {
+  width: 100%;
+  color: white;
+  background: #24343d;
+  border: 1px solid #40515a;
+  outline: none;
+}
+
+.players-filters input,
+.players-filters select { min-width: 0; padding: 13px; border-radius: 3px; }
+
+.fifa-form-group input,
+.fifa-form-group select { padding: 14px 15px; border-radius: 4px; font-size: 13px; }
+
+/* focus state for all dark inputs */
+.match-filters input:focus,
+.match-filters select:focus,
+.league-filters select:focus,
+.club-filters input:focus,
+.club-filters select:focus,
+.players-filters input:focus,
+.players-filters select:focus,
+.fifa-form-group input:focus,
+.fifa-form-group select:focus { border-color: var(--lime); }
+
+.players-filters select option,
+.fifa-form-group select option { background: var(--panel); color: white; }
+
+/* ----- grids ----- */
+
+.match-list-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+.league-grid,
+.club-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+/* ----- list cards ----- */
+
+.match-list-card,
+.league-card,
+.club-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  transition: .2s;
+}
+
+.match-list-card:hover,
+.league-card:hover,
+.club-card:hover { border-color: var(--lime); transform: translateY(-3px); }
+
+.match-list-card-top small,
+.league-card-top small,
+.club-card-top small { color: #819098; }
+
+.league-card-top small,
+.club-card-top small { font-size: 11px; }
+
+.match-list-card-top { padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+
+.league-card-logo,
+.club-card-logo {
+  padding: 12px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.league-card-logo { width: 85px; height: 85px; margin: 22px auto 15px; background: var(--panel-3); }
+.club-card-logo { width: 90px; height: 90px; margin: 20px auto 15px; background: #fff; }
+
+.league-card-logo img,
+.club-card-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.league-card-logo span,
+.club-card-logo span { font-size: 38px; }
+
+.league-card-info,
+.club-card-info { text-align: center; }
+.league-card-info { min-height: 105px; }
+.club-card-info { min-height: 90px; }
+
+.league-card-info h3,
+.club-card-info h3 { margin: 0 0 8px; font-size: 18px; overflow-wrap: anywhere; }
+.league-card-info h3 { margin-bottom: 9px; }
+
+.league-card-info p { color: var(--soft); margin: 0 0 8px; font-size: 13px; }
+.league-card-info > span { color: var(--lime); font-size: 12px; }
+
+.club-card-info p,
+.club-card-info > span { color: var(--soft); font-size: 12px; margin: 5px 0; }
+
+.league-card-actions,
+.club-card-actions { display: flex; gap: 9px; border-top: 1px solid var(--line); padding-top: 15px; }
+.league-card-actions { margin-top: 15px; }
+
+.league-detail-btn,
+.league-edit-btn,
+.club-card-actions a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.league-detail-btn { background: var(--line); color: white; }
+
+/* ----- status pills ----- */
+
+.match-status-pill,
+.match-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--line);
+  color: #dce4e8;
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.match-status-pill.is-finished,
+.match-status.is-finished,
+.league-status.active { background: #253d2b; color: #a8f0b5; }
+
+.match-status-pill.is-live,
+.match-status.is-live,
+.league-status.suspended { background: #49351d; color: #ffd27c; }
+
+.league-status { display: inline-block; padding: 6px 11px; border-radius: 30px; font-size: 11px; font-weight: 800; }
+
+/* ----- lime buttons ----- */
+
+.home-main-btn,
+.fifa-add-btn,
+.match-edit-btn,
+.match-edit-small-btn,
+.league-edit-btn,
+.fifa-detail-btn,
+.fifa-submit-btn,
+.player-edit-profile-btn { background: var(--lime); color: var(--dark); }
+
+.home-main-btn:hover,
+.fifa-detail-btn:hover,
+.fifa-submit-btn:hover,
+.player-edit-profile-btn:hover { background: #fff; }
+
+.fifa-add-btn:hover,
+.match-edit-btn:hover { background: #e0ff75; transform: translateY(-2px); }
+
+/* shared button typography */
+.home-main-btn,
+.home-secondary-btn,
+.fifa-add-btn,
+.fifa-detail-btn,
+.fifa-edit-btn,
+.fifa-submit-btn,
+.fifa-cancel-btn,
+.player-edit-profile-btn,
+.home-view-all,
+.home-details-btn {
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: .2s;
+}
+
+.fifa-add-btn,
+.match-edit-btn { padding: 12px 18px; border-radius: 8px; font-weight: 800; font-size: 12px; text-decoration: none; transition: .2s; }
+.match-edit-btn { display: inline-block; text-transform: none; font-size: inherit; }
+
+/* secondary (grey) buttons */
+.fifa-edit-btn,
+.fifa-cancel-btn { color: white; background: #35454e; border: 1px solid #52616a; }
+
+.fifa-edit-btn:hover,
+.fifa-cancel-btn:hover { border-color: var(--lime); color: var(--lime); }
+
+/* text links (lime) */
+.home-view-all,
+.home-details-btn { color: var(--lime); font-weight: 800; }
+.home-view-all { font-size: 12px; }
+.home-details-btn { font-size: 11px; }
+.home-view-all:hover,
+.home-details-btn:hover { color: #fff; }
+
+/* back links */
+.match-back-link,
+.league-back-link,
+.club-back-link { display: inline-block; color: var(--lime); text-decoration: none; font-weight: 700; margin-bottom: 25px; }
+
+/* ----- stat cards on detail pages ----- */
+
+.league-stat-card,
+.club-stat-card {
+  display: flex;
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.league-stat-card { gap: 18px; padding: 22px; }
+.club-stat-card { gap: 15px; padding: 20px; }
+
+.league-stat-card > span { font-size: 32px; }
+.club-stat-card > span { font-size: 30px; }
+
+.league-stat-card div,
+.club-stat-card div { display: flex; flex-direction: column; gap: 7px; }
+
+.league-stat-card small,
+.club-stat-card small { color: var(--soft); }
+
+.league-stat-card strong,
+.club-stat-card strong { font-size: 27px; color: var(--lime); }
+
+/* ----- detail heroes (league / club) ----- */
+
+.league-detail-hero,
+.club-detail-hero { display: flex; align-items: center; gap: 25px; padding: 30px; }
+
+.league-detail-logo,
+.club-detail-logo {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  padding: 15px;
+  border-radius: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.league-detail-logo img,
+.club-detail-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.league-detail-logo span,
+.club-detail-logo span { font-size: 55px; }
+
+.league-detail-heading h1,
+.club-detail-heading h1 { font-size: 32px; font-weight: 900; margin: 10px 0; overflow-wrap: anywhere; }
+
+.league-detail-heading p,
+.club-detail-heading p { color: var(--soft); margin: 0 0 12px; }
+
+/* ----- dark "panel" cards ----- */
+
+.home-stat-card,
+.home-match-card,
+.player-stat-box,
+.players-filters {
+  background: var(--panel);
+  border: 1px solid #293840;
+  border-radius: 6px;
+}
+
+.home-stat-card,
+.home-match-card,
+.player-stat-box { transition: .2s; }
+
+.home-stat-card:hover,
+.player-stat-box:hover { border-color: var(--lime); transform: translateY(-4px); }
+.home-match-card:hover { border-color: var(--lime); transform: translateY(-3px); }
+
+/* ----- empty states ----- */
+
+.home-empty,
+.players-empty {
+  text-align: center;
+  background: var(--panel);
+  border: 1px dashed #43545b;
+  border-radius: 6px;
+}
+
+.home-empty { padding: 45px 20px; }
+.players-empty { padding: 50px 20px; border-color: #52616a; }
+
+.home-empty > span { font-size: 35px; }
+.players-empty span { font-size: 40px; }
+
+.home-empty h3,
+.players-empty h3 { color: #fff; }
+
+.home-empty p,
+.players-empty p { color: var(--dim); font-size: 13px; }
+
+.match-empty,
+.fifa-empty-page,
+.league-empty,
+.club-empty {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--soft);
+}
+
+.club-empty { padding: 35px 20px; }
+
+.match-empty > span,
+.league-empty > span { font-size: 38px; }
+.club-empty > span { font-size: 35px; }
+
+.match-empty h3,
+.fifa-empty-page h2,
+.league-empty h3,
+.club-empty h3 { color: #fff; }
+
+
+/* ==========================================================
+   HOME PAGE
+========================================================== */
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  padding: 55px 60px;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #101a20 0%, #172832 60%, #243c35 100%);
+  border-bottom: 4px solid var(--lime);
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: 8%;
+  top: -100px;
+  border: 1px solid rgba(200, 255, 0, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgba(200, 255, 0, 0.04), 0 0 0 75px rgba(200, 255, 0, 0.03);
+}
+
+.home-hero-content { position: relative; z-index: 2; max-width: 650px; }
+
+.home-label { color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 3px; }
+
+.home-hero h1 {
+  margin: 20px 0;
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.home-hero p { max-width: 520px; color: #bdc8cc; line-height: 1.8; font-size: 14px; }
+
+.home-hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.home-main-btn,
+.home-secondary-btn { padding: 13px 20px; font-size: 12px; font-weight: 800; }
+
+.home-secondary-btn { color: #fff; border: 1px solid #65747a; }
+.home-secondary-btn:hover { border-color: var(--lime); color: var(--lime); }
+
+.home-hero-decoration {
+  position: absolute;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.06);
+  font-size: 150px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.home-ball { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 90px; opacity: 0.9; }
+
+.home-stats-section,
+.home-matches-section { margin-top: 55px; }
+
+.home-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.home-section-heading p { margin: 5px 0; color: var(--dim); font-size: 13px; }
+
+.home-live { color: var(--soft); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.home-live span { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--lime); }
+
+.home-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
+.home-stat-card { padding: 22px; }
+
+.home-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #9aa8ae;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.home-stat-icon { font-size: 23px; }
+.home-stat-card strong { display: block; margin-top: 22px; color: #fff; font-size: 42px; font-weight: 900; }
+.home-stat-card p { margin: 5px 0 0; color: #829098; font-size: 12px; }
+
+.home-stat-highlight { background: #26351c; border-color: #607b21; }
+.home-stat-highlight strong { color: var(--lime); }
+
+.home-matches-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.home-match-card { overflow: hidden; }
+
+.home-match-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  background: #202e36;
+  border-bottom: 1px solid #34434a;
+}
+
+.home-match-status { color: var(--lime); font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+.home-match-id { color: #829098; font-size: 10px; }
+
+.home-match-teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 28px 15px; text-align: center; }
+.home-team { min-width: 0; }
+
+.home-team-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin: auto;
+  background: #263740;
+  border: 1px solid #43545b;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.home-team h3 { margin: 12px 0 5px; color: #fff; font-size: 14px; overflow-wrap: anywhere; }
+.home-team > span { color: #84939a; font-size: 9px; letter-spacing: 1px; }
+.home-vs { color: var(--lime); font-size: 22px; font-weight: 900; font-style: italic; }
+
+.home-match-footer { padding: 13px 18px; background: #202e36; color: #aebbc1; font-size: 11px; border-top: 1px solid #34434a; }
+.home-match-actions { padding: 12px 18px; border-top: 1px solid #293840; }
+
+
+/* ==========================================================
+   PLAYERS PAGE
+========================================================== */
+
+.players-hero { min-height: 220px; padding: 40px; display: flex; align-items: center; justify-content: space-between; }
+
+.players-hero-number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 35px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #52645c;
+}
+
+.players-hero-number strong { font-size: 45px; color: var(--lime); }
+.players-hero-number span { color: var(--soft); font-size: 10px; letter-spacing: 2px; }
+
+.players-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 45px 0 22px; }
+
+.players-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 18px; }
+
+.players-search { position: relative; }
+.players-search span { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: var(--lime); font-size: 22px; }
+.players-search input { padding-left: 40px; }
+
+.players-results { display: flex; justify-content: space-between; margin: 25px 0 15px; color: var(--dim); font-size: 11px; letter-spacing: 1px; }
+.players-results strong { color: var(--lime); }
+
+.fifa-players-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+.fifa-player-card {
+  overflow: hidden;
+  background: linear-gradient(160deg, #263b36, var(--panel) 65%);
+  border: 1px solid #52634b;
+  border-radius: 8px;
+  transition: .25s;
+}
+
+.fifa-player-card:hover { transform: translateY(-6px); border-color: var(--lime); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
+
+.fifa-player-top { display: flex; align-items: center; justify-content: space-between; padding: 15px 17px 5px; }
+.fifa-player-position { color: var(--lime); font-size: 11px; font-weight: 900; text-transform: uppercase; }
+.fifa-player-number { color: white; font-size: 16px; font-weight: 900; }
+
+.fifa-player-photo {
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #425b49, #1b2a30 70%);
+}
+
+.fifa-player-photo img,
+.player-profile-photo img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
+.fifa-player-placeholder { font-size: 75px; opacity: 0.7; }
+
+.fifa-player-info { padding: 18px; text-align: center; }
+
+.fifa-player-info h3 {
+  margin: 0 0 12px;
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.fifa-player-details { display: flex; justify-content: center; gap: 15px; color: var(--soft); font-size: 11px; }
+.fifa-player-divider { height: 1px; margin: 15px 0; background: #405149; }
+.fifa-player-club { color: var(--lime); font-size: 12px; font-weight: 800; }
+.fifa-player-actions { display: flex; gap: 8px; margin-top: 18px; }
+
+.fifa-detail-btn,
+.fifa-edit-btn { flex: 1; padding: 10px 5px; font-size: 10px; font-weight: 900; }
+
+
+/* ==========================================================
+   PLAYER DETAIL PAGE
+========================================================== */
+
+.player-back-btn { display: inline-block; margin-bottom: 22px; color: var(--lime); text-decoration: none; font-size: 12px; font-weight: 800; }
+.player-back-btn:hover { color: white; }
+
+.player-profile-card {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  overflow: hidden;
+  background: linear-gradient(120deg, #263b36, var(--panel) 65%);
+  border: 1px solid #52634b;
+  border-bottom: 4px solid var(--lime);
+  border-radius: 8px;
+}
+
+.player-profile-left {
+  position: relative;
+  min-height: 400px;
+  padding: 25px;
+  background: linear-gradient(150deg, #354d3c, var(--panel));
+  overflow: hidden;
+}
+
+.player-profile-left .fifa-label { position: relative; z-index: 2; }
+
+.player-rating { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; margin-top: 25px; }
+.player-rating span { color: var(--lime); font-size: 11px; font-weight: 900; }
+.player-rating strong { color: white; font-size: 40px; font-weight: 900; }
+
+.player-profile-photo { position: absolute; bottom: 0; right: 0; left: 0; height: 75%; display: flex; align-items: flex-end; justify-content: center; }
+.player-profile-photo > span { font-size: 150px; opacity: 0.7; padding-bottom: 20px; }
+
+.player-profile-info { padding: 45px 40px; }
+
+.player-profile-info h1 {
+  margin: 15px 0;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 900;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.player-profile-club { color: var(--lime); font-size: 14px; font-weight: 800; }
+.player-profile-divider { height: 1px; margin: 30px 0; background: #52634b; }
+
+.player-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+.player-info-grid div { display: flex; flex-direction: column; gap: 8px; }
+.player-info-grid span { color: var(--dim); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.player-info-grid strong { color: white; font-size: 16px; }
+
+.player-edit-profile-btn { display: inline-block; margin-top: 35px; padding: 13px 22px; font-size: 11px; font-weight: 900; }
+
+.player-statistics { margin-top: 50px; }
+.player-section-title { margin-bottom: 22px; }
+
+.player-statistics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
+.player-stat-box { padding: 25px 15px; text-align: center; }
+.player-stat-box > span { font-size: 27px; }
+.player-stat-box strong { display: block; margin-top: 12px; color: var(--lime); font-size: 30px; font-weight: 900; overflow-wrap: anywhere; }
+.player-stat-box p { margin: 8px 0 0; color: var(--soft); font-size: 12px; }
+
+
+/* ==========================================================
+   PLAYER FORMS
+========================================================== */
+
+.fifa-form-hero { padding: 35px 40px; }
+
+.fifa-form-card { max-width: 750px; margin: 35px auto 0; padding: 35px; background: var(--panel); border: 1px solid #34454d; border-radius: 7px; }
+
+.fifa-form-heading { margin-bottom: 30px; }
+.fifa-form-heading h2 { margin: 10px 0; color: white; font-size: 25px; font-weight: 900; }
+.fifa-form-heading p { color: var(--dim); font-size: 13px; }
+
+.fifa-player-form { display: flex; flex-direction: column; gap: 20px; }
+.fifa-form-group { display: flex; flex-direction: column; gap: 9px; }
+
+.fifa-form-group label { color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.fifa-form-group input::placeholder { color: #829098; }
+
+.fifa-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.fifa-form-actions { display: flex; gap: 12px; margin-top: 15px; }
+
+.fifa-submit-btn,
+.fifa-cancel-btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 20px; font-size: 11px; font-weight: 900; cursor: pointer; }
+
+.fifa-submit-btn { flex: 1; border: none; }
+
+
+/* ==========================================================
+   MATCH LIST + DETAIL
+========================================================== */
+
+.match-list-card-bottom { border-top: 1px solid var(--line); padding-top: 15px; flex-wrap: wrap; }
+.match-list-card-bottom > span { color: var(--soft); font-size: 12px; }
+
+.match-list-teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 25px 0; }
+
+.match-list-team { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; min-width: 0; }
+.match-list-team span { font-size: 27px; }
+.match-list-team strong { font-size: 14px; overflow-wrap: anywhere; }
+
+.match-list-result { color: var(--lime); font-size: 19px; font-weight: 900; }
+.match-list-result span { color: #829098; }
+
+.match-detail-btn,
+.match-edit-small-btn { text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.match-detail-btn { background: var(--line); color: white; }
+
+.match-detail-hero { margin-bottom: 25px; }
+
+.match-score-card {
+  background: linear-gradient(135deg, #263b36, var(--panel) 70%);
+  border: 1px solid #40534a;
+  border-radius: 18px;
+  padding: 28px;
+  text-align: center;
+}
+
+.match-status { margin: 0 auto 25px; }
+
+.match-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+.match-status-dot.is-finished { background: #78d98a; }
+.match-status-dot.is-live { background: #ffbd4a; }
+
+.match-scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+
+.match-score-team { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; }
+.match-team-symbol { font-size: 42px; }
+.match-score-team h2 { font-size: 20px; overflow-wrap: anywhere; margin: 0; }
+.match-score-team > span { color: var(--soft); font-size: 10px; letter-spacing: 2px; }
+
+.match-score-number { display: flex; align-items: center; gap: 14px; color: var(--lime); font-size: 42px; font-weight: 900; }
+.match-score-number span { color: #829098; }
+
+.match-date { margin-top: 25px; color: #b6c1c6; font-size: 13px; }
+
+.match-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+
+.match-info-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.match-info-card > span { font-size: 23px; }
+.match-info-card small { color: #9ba8af; }
+.match-info-card strong { color: #fff; }
+
+.match-scorers-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+
+.match-detail-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 15px; }
+.match-detail-section-heading h2 { margin: 0; }
+.match-detail-section-heading span { color: var(--lime); font-size: 13px; }
+
+.match-scorers-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 15px; }
+
+.match-scorer { background: var(--panel-3); padding: 13px; border-radius: 8px; display: flex; align-items: center; gap: 10px; }
+.match-scorer > span { color: var(--lime); }
+.match-scorer strong { flex: 1; overflow-wrap: anywhere; }
+.match-scorer small { color: #9ba8af; }
+.match-no-scorers { color: #9ba8af; margin-bottom: 0; }
+
+
+/* ==========================================================
+   LEAGUE DETAIL
+========================================================== */
+
+.league-season-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-top: 20px; }
+.league-season-card > span { color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+.league-season-card h2 { margin: 10px 0; font-size: 25px; }
+.league-season-card p { color: var(--soft); margin: 0; }
+
+.league-statistics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; }
+.league-detail-actions { margin-top: 22px; }
+
+
+/* ==========================================================
+   CLUB DETAIL
+========================================================== */
+
+.club-card-top > span { color: var(--lime); font-size: 12px; font-weight: 900; }
+
+.club-card-players { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 13px; background: var(--panel-3); border-radius: 8px; margin: 15px 0; }
+.club-card-players strong { color: var(--lime); }
+.club-card-players small { color: var(--soft); }
+
+.club-league-name { color: var(--lime); font-size: 13px; font-weight: 700; }
+
+.club-statistics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0 35px; }
+
+.club-squad-section { margin-bottom: 25px; }
+.club-squad-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; }
+.club-squad-heading h2 { margin: 8px 0 0; }
+.club-squad-heading > span { color: var(--lime); font-size: 13px; }
+
+.club-squad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+
+.club-player-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; }
+
+.club-player-photo {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--panel-3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.club-player-photo img { width: 100%; height: 100%; object-fit: cover; }
+.club-player-photo span { font-size: 32px; }
+
+.club-player-info > span { color: var(--lime); font-size: 12px; font-weight: 800; }
+.club-player-info h3 { margin: 7px 0; font-size: 16px; overflow-wrap: anywhere; }
+.club-player-info p { color: var(--soft); font-size: 12px; }
+
+.club-player-actions { display: flex; gap: 8px; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+
+.club-player-actions a { flex: 1; text-align: center; text-decoration: none; padding: 9px 5px; border-radius: 7px; font-size: 11px; font-weight: 800; }
+
+
+/* ==========================================================
+   ABOUT PAGE
+========================================================== */
+
+.about-hero { padding: 45px 35px; margin-bottom: 25px; }
+.about-hero h1 { font-size: 36px; font-weight: 900; margin: 15px 0 10px; }
+.about-hero p { margin: 0; line-height: 1.7; }
+
+.about-content { background: var(--panel-2); border: 1px solid var(--line); border-radius: 18px; padding: 35px; text-align: center; }
+
+.about-icon {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #263b36;
+  border: 1px solid var(--lime);
+  border-radius: 20px;
+  font-size: 42px;
+}
+
+.about-content h2 { font-size: 26px; margin: 12px 0; }
+.about-content > p { max-width: 700px; margin: 0 auto; color: var(--soft); line-height: 1.9; }
+
+.about-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-top: 35px; }
+
+.about-feature { background: var(--panel-3); border: 1px solid var(--line); border-radius: 12px; padding: 22px 12px; }
+.about-feature > span { font-size: 30px; }
+.about-feature h3 { font-size: 15px; margin: 12px 0 8px; color: var(--lime); }
+.about-feature p { color: var(--soft); font-size: 12px; line-height: 1.6; margin: 0; }
+
+.about-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+
+
+/* ==========================================================
+   RESPONSIVE (dark theme) — ordered from large to small
+========================================================== */
+
+@media (max-width: 1000px) {
+  .fifa-players-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .home-stats { grid-template-columns: repeat(2, 1fr); }
+  .home-hero-decoration { right: 3%; opacity: 0.5; }
+}
+
+@media (max-width: 850px) {
+  .league-grid,
+  .club-grid,
+  .club-squad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .club-statistics { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 750px) {
+  .player-detail-page { padding: 20px 15px 40px; }
+  .player-profile-card { grid-template-columns: 1fr; }
+  .player-profile-left { min-height: 320px; }
+  .player-profile-info { padding: 30px 22px; }
+  .player-statistics-grid,
+  .about-features { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .players-page { padding: 20px 15px 40px; }
+  .players-hero { padding: 25px; }
+  .players-hero-number { padding: 15px; }
+  .players-filters { grid-template-columns: 1fr; }
+  .fifa-players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .players-heading { align-items: flex-start; flex-direction: column; }
+
+  .match-list-hero { padding: 25px; }
+  .match-list-hero h1,
+  .match-detail-hero h1 { font-size: 26px; }
+  .match-total { width: 78px; height: 78px; }
+  .match-total strong { font-size: 25px; }
+
+  .match-list-grid,
+  .match-filters,
+  .match-info-grid,
+  .match-scorers-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+  .fifa-form-page { padding: 20px 15px 40px; }
+  .fifa-form-hero { padding: 25px 20px; }
+  .fifa-form-card { padding: 22px 17px; }
+  .fifa-form-row { grid-template-columns: 1fr; }
+  .fifa-form-actions { flex-direction: column; }
+  .fifa-submit-btn,
+  .fifa-cancel-btn { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .home-page { padding: 20px 15px 40px; }
+  .home-hero { min-height: 350px; padding: 35px 22px; }
+  .home-hero-decoration { right: -10px; opacity: 0.25; }
+  .home-hero h1 { font-size: 38px; }
+  .home-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .home-stat-card { padding: 15px; }
+  .home-stat-card strong { font-size: 32px; }
+  .home-matches-grid { grid-template-columns: 1fr; }
+
+  .home-section-heading,
+  .league-list-toolbar,
+  .club-list-toolbar { align-items: flex-start; flex-direction: column; }
+
+  .league-list-hero,
+  .club-list-hero { padding: 25px; align-items: flex-start; flex-direction: column; }
+
+  .league-list-hero h1,
+  .club-list-hero h1 { font-size: 28px; }
+
+  .league-detail-hero,
+  .club-detail-hero { align-items: flex-start; flex-direction: column; }
+
+  .league-detail-heading h1,
+  .club-detail-heading h1 { font-size: 26px; }
+
+  .league-grid,
+  .club-grid,
+  .club-squad-grid,
+  .league-filters,
+  .club-filters,
+  .league-statistics { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 500px) {
+  .about-hero { padding: 28px 20px; }
+  .about-hero h1 { font-size: 27px; }
+  .about-content { padding: 25px 15px; }
+  .about-features { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .match-list-hero { align-items: flex-start; flex-direction: column; }
+  .match-list-toolbar { align-items: flex-start; flex-direction: column; }
+  .match-score-card { padding: 20px 12px; }
+  .match-scoreboard { gap: 8px; }
+  .match-score-team h2 { font-size: 14px; }
+  .match-score-number { font-size: 29px; gap: 7px; }
+  .match-team-symbol { font-size: 30px; }
+  .match-list-card-bottom { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 420px) {
+  .players-hero-number { display: none; }
+  .fifa-players-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 400px) {
+  .player-statistics-grid { grid-template-columns: 1fr; }
 }

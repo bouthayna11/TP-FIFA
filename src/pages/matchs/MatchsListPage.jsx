@@ -4,7 +4,6 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 function MatchsListPage() {
-
   const matchs = useSelector(state => state.matches.matchs);
   const clubs = useSelector(state => state.clubs.clubs);
 
@@ -22,11 +21,9 @@ function MatchsListPage() {
         away?.name.toLowerCase().includes(search.toLowerCase())
       );
     })
-
     .filter(match => {
       return status === "" || match.status === status;
     })
-
     .sort((a, b) => {
       if (sortOrder === "asc") {
         return a.date.localeCompare(b.date);
@@ -36,16 +33,32 @@ function MatchsListPage() {
     });
 
   return (
-    <div className="container">
+    <div className="match-list-page">
+      <div className="match-list-hero">
+        <div>
+          <span className="fifa-label">MATCH CENTER</span>
+          <h1>Calendrier des matchs</h1>
+          <p>Retrouvez toutes les rencontres et leurs résultats.</p>
+        </div>
 
-      <h2>Liste des matchs ({matchs.length})</h2>
+        <div className="match-total">
+          <strong>{matchs.length}</strong>
+          <span>MATCHS</span>
+        </div>
+      </div>
 
-      <Link to="/addMatch" className="btn btn-primary">
-        Ajouter un match
-      </Link>
+      <div className="match-list-toolbar">
+        <div>
+          <h2>Toutes les rencontres</h2>
+          <p>{filteredMatchs.length} match(s) trouvé(s)</p>
+        </div>
 
-      <div className="filters">
+        <Link to="/addMatch" className="fifa-add-btn">
+          + Ajouter un match
+        </Link>
+      </div>
 
+      <div className="match-filters">
         <input
           type="text"
           placeholder="Rechercher un club..."
@@ -70,47 +83,68 @@ function MatchsListPage() {
           <option value="asc">Ancien → Récent</option>
           <option value="desc">Récent → Ancien</option>
         </select>
-
       </div>
 
-      <div className="cards-container">
+      {filteredMatchs.length === 0 ? (
+        <div className="match-empty">
+          <span>⚽</span>
+          <h3>Aucun match trouvé</h3>
+          <p>Essayez de modifier votre recherche ou vos filtres.</p>
+        </div>
+      ) : (
+        <div className="match-list-grid">
+          {filteredMatchs.map(match => {
+            const home = clubs.find(club => club.id == match.homeClubId);
+            const away = clubs.find(club => club.id == match.awayClubId);
 
-        {filteredMatchs.map(match => {
+            return (
+              <div className="match-list-card" key={match.id}>
+                <div className="match-list-card-top">
+                  <span className={`match-status-pill ${
+                    match.status === "Terminé" ? "is-finished" :
+                    match.status === "En cours" ? "is-live" : ""
+                  }`}>
+                    {match.status}
+                  </span>
+                  <small>#{match.id}</small>
+                </div>
 
-          const home = clubs.find(club => club.id == match.homeClubId);
-          const away = clubs.find(club => club.id == match.awayClubId);
+                <div className="match-list-teams">
+                  <div className="match-list-team">
+                    <span>🏟️</span>
+                    <strong>{home?.name}</strong>
+                  </div>
 
-          return (
-            <div className="card" key={match.id}>
+                  <div className="match-list-result">
+                    {match.status === "Terminé" ? (
+                      <strong>{match.homeScore} - {match.awayScore}</strong>
+                    ) : (
+                      <span>VS</span>
+                    )}
+                  </div>
 
-              <h3>{home?.name} vs {away?.name}</h3>
+                  <div className="match-list-team">
+                    <span>🏟️</span>
+                    <strong>{away?.name}</strong>
+                  </div>
+                </div>
 
-              <p>Status: {match.status}</p>
-
-              {match.status === "Terminé" && (
-                <p>
-                  Score: {match.homeScore} - {match.awayScore}
-                </p>
-              )}
-
-              <div className="actions">
-
-                <Link to={`/matchs/${match.id}`} className="btn btn-primary">
-                  Détail
-                </Link>
-
-                <Link to={`/matchs/${match.id}/edit`} className="btn btn-warning">
-                  Modifier
-                </Link>
-
+                <div className="match-list-card-bottom">
+                  <span>📅 {match.date.replace("T", " ")}</span>
+                  <div className="match-list-actions">
+                    <Link to={`/matchs/${match.id}`} className="match-detail-btn">
+                      Détail
+                    </Link>
+                    <Link to={`/matchs/${match.id}/edit`} className="match-edit-small-btn">
+                      Modifier
+                    </Link>
+                  </div>
+                </div>
               </div>
-
-            </div>
-          );
-        })}
-
-      </div>
-
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
